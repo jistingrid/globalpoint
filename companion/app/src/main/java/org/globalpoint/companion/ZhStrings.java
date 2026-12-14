@@ -7,7 +7,7 @@ import java.util.Map;
 final class ZhStrings {
     private ZhStrings() { }
 
-    private static final Map<String, String> MAP = new HashMap<>(476);
+    private static final Map<String, String> MAP = new HashMap<>(508);
 
     static {
         Map<String, String> m = MAP;
@@ -44,6 +44,7 @@ final class ZhStrings {
         m.put("127.0.0.1:8000 - kept awake - tap to open the companion", "127.0.0.1:8000 - 保持唤醒 - 点按打开 Companion");
         m.put("127.0.0.1:8000 - tap to open the companion", "127.0.0.1:8000 - 点按打开 Companion");
         m.put("A data pack (~220 MB: everything above except your save, the game updates and the full game files, which the OBB has; the Unit editor's skill preview pictures too), a comics pack (~1.4 GB) or the Chinese art pack (~1.6 GB: the game's pictures in Chinese; import it after a data pack), copied to this phone, e.g. into Downloads. Packs are made on a PC with scripts/build_pack.cjs. A pack never touches your save.", "数据包（约 220 MB：除存档、游戏更新和完整游戏文件（这些在 OBB 中）外的上述全部内容，也包括角色编辑器的技能预览图片）、漫画包（约 1.4 GB）或中文图片包（约 1.6 GB：游戏的中文图片；请在数据包之后导入），复制到这台手机上，例如放进「下载」。资源包在电脑上用 scripts/build_pack.cjs 制作。资源包不会改动你的存档。");
+        m.put("A server.txt in Android/obb/com.leiting.wf/ couldn't be removed by this app. Delete it with a file manager (or adb).", "本应用无法删除 Android/obb/com.leiting.wf/ 中的 server.txt。请用文件管理器（或 adb）删除它。");
         m.put("A zip with .database/ and .cdn/ folders (and optionally .env), e.g. from the shared package.", "包含 .database/ 和 .cdn/ 文件夹（可选 .env）的压缩包，例如来自分享包。");
         m.put("All set. Open the game once the server line above says ready.", "全部完成。等上方的服务器状态显示已就绪后，打开游戏。");
         m.put("Allow", "允许");
@@ -55,6 +56,7 @@ final class ZhStrings {
         m.put("Allow usage access (if the server still stops in the background)", "允许使用情况访问权限（如果服务器在后台仍会停止）");
         m.put("Anyone on this Wi-Fi can then open the dashboard and play on this phone's server. On the other device, open the address shown here in a browser and download the connection file from the dashboard. Keep this phone on and the companion running while you play there, and play on one device at a time.", "之后，同一个 Wi-Fi 上的任何人都可以打开控制台并使用这台手机的服务器。在另一台设备上，用浏览器打开这里显示的地址，并从控制台下载连接文件。在那边游玩时，请保持这台手机开机并运行伴侣应用，并且一次只在一台设备上游玩。");
         m.put("Asking %s for the file list...", "正在向 %s 获取文件列表……");
+        m.put("Back to this device's server", "改回这台设备的服务器");
         m.put("Battery and auto-start settings", "电池与自启动设置");
         m.put("Can't make %s: allow this app \"All files access\" first.", "无法创建 %s：请先为本应用开启「所有文件访问权限」。");
         m.put("Can't tell whether World Flipper has \"All files access\": check it's on, and the storage permissions (Photos and videos, Music and audio).", "无法确定世界弹射物语是否有「所有文件访问权限」：请确认已开启，以及存储权限（照片和视频、音乐和音频）。");
@@ -81,6 +83,7 @@ final class ZhStrings {
         m.put("Comics: not added (optional). Import the comics zip (Game data > Import pack...), or Download from PC with Comics ticked.", "漫画：未加入（可选）。导入漫画压缩包（游戏数据 > 导入资源包……），或勾选「漫画」后从电脑下载。");
         m.put("Copy from your PC's StarPoint (same Wi-Fi)", "从电脑上的 StarPoint 复制（同一 Wi-Fi）");
         m.put("Copying %d / %d files", "正在复制 %d / %d 个文件");
+        m.put("Couldn't write %s: %s. Check this app's storage access in Setup.", "无法写入 %s：%s。请在设置中检查本应用的存储权限。");
         m.put("DAMAGED: this is the size of %s, but its contents are different. Download it again.", "已损坏：大小与%s相同，但内容不同。请重新下载。");
         m.put("Dashboard", "控制台");
         m.put("Dashboard pictures (~80 MB)", "控制台图片（约 80 MB）");
@@ -92,6 +95,7 @@ final class ZhStrings {
         m.put("Delete the imported packs?", "删除已导入的资源包？");
         m.put("Delete the pack?", "删除资源包？");
         m.put("Done", "完成");
+        m.put("Done: the game plays on %s. Close the game fully and reopen it; its title screen shows \"Server: %s\".", "完成：游戏将使用 %s。请完全关闭游戏后重新打开，标题画面会显示“Server: %s”。");
         m.put("Download from PC", "从电脑下载");
         m.put("Downloaded %d file(s).", "已下载 %d 个文件。");
         m.put("Enter the PC's address first.", "请先输入电脑的地址。");
@@ -140,6 +144,7 @@ final class ZhStrings {
         m.put("Not enough free space: the pack needs up to %.1f GB, %.1f GB free.", "空间不足：资源包最多需要 %.1f GB，剩余 %.1f GB。");
         m.put("Not one of the known GlobalPoint downloads. It may be damaged, cut short, or a different version than this app knows: compare its SHA-256 with the list in the README, or download it again.", "不是已知的 GlobalPoint 下载文件。它可能已损坏、不完整，或是本应用不认识的其他版本：请将其 SHA-256 与 README 中的列表比对，或重新下载。");
         m.put("Not saved: %s", "未保存：%s");
+        m.put("Nothing answers at %s. Is the other device's server running and shared on Wi-Fi, and is this device on the same Wi-Fi?", "%s 没有响应。另一台设备的服务器是否正在运行并已在 Wi-Fi 上共享？这台设备是否连接同一个 Wi-Fi？");
         m.put("Nothing left for this app to do.", "本应用已没有要做的事。");
         m.put("Nothing was moved.", "未移动任何文件。");
         m.put("Nothing was moved: %s is %s, not an OBB. Rename it back, or download the OBB.", "未移动任何文件：%s 是%s，不是 OBB。请改回原名，或下载 OBB。");
@@ -156,6 +161,8 @@ final class ZhStrings {
         m.put("Open in browser", "在浏览器中打开");
         m.put("Or import a data zip", "或导入数据压缩包");
         m.put("Or let this app do it all: put the downloads (the OBB, starpoint-data.zip and, if you want comics, the comics zip) in Download, then press the button below and allow what Android asks.", "或者让本应用全部完成：把下载的文件（OBB、starpoint-data.zip，想要漫画的话再加漫画压缩包）放进「下载」，然后按下面的按钮，并允许 Android 的请求。");
+        m.put("Play on another device's server", "使用另一台设备的服务器");
+        m.put("Play on another device's server...", "使用另一台设备的服务器...");
         m.put("Ready: open the game. (Server on 127.0.0.1:8000)", "已就绪：打开游戏吧。（服务器位于 127.0.0.1:8000）");
         m.put("Remove", "移除");
         m.put("Remove the loose game files?", "移除零散的游戏文件？");
@@ -182,6 +189,7 @@ final class ZhStrings {
         m.put("Shared once the server runs (press Start).", "服务器运行后即会共享（按“启动”）。");
         m.put("Skill preview art ready: %d file(s) unpacked", "技能预览图片已就绪：解压了 %d 个文件");
         m.put("Skill preview art: %d / %d files", "技能预览图片：%d / %d 个文件");
+        m.put("Something answers at %s, but it isn't a GlobalPoint server.", "%s 有响应，但它不是 GlobalPoint 服务器。");
         m.put("StarPoint server is running", "StarPoint 服务器正在运行");
         m.put("Start", "启动");
         m.put("Start StarPoint on the PC, then enter its address as the phone sees it.", "在电脑上启动 StarPoint，然后输入手机能访问到的电脑地址。");
@@ -193,14 +201,19 @@ final class ZhStrings {
         m.put("Stopping the server first...", "正在先停止服务器……");
         m.put("Storage access is off, so the game files can't be copied. Allow it, or untick Full game files.", "存储权限未开启，因此无法复制游戏文件。请允许，或取消勾选「完整游戏文件」。");
         m.put("Storage access is off, so this app can't find the downloads. Press Set up everything again and allow it.", "存储权限未开启，因此本应用找不到下载的文件。请再按一次「全部设置」并允许。");
+        m.put("That isn't an address: type it like 192.168.1.23:8000.", "这不是有效的地址：请按 192.168.1.23:8000 的格式输入。");
         m.put("The OBB is still in %s, not moved: see the message above (download it again if it's damaged).", "OBB 仍在 %s，未移动：请看上方的信息（如已损坏请重新下载）。");
         m.put("The game keeps its own ~10 GB of files. The server on this phone only needs a small set (~25 MB) from the StarPoint you set the game up with, plus anything you pick below.", "游戏自己保存约 10 GB 的文件。这台手机上的服务器只需要从你安装游戏时用的 StarPoint 取一小部分（约 25 MB），以及你在下面选择的内容。");
+        m.put("The game plays on %s (server.txt), not on this device's server.", "游戏使用的是 %s（server.txt），而不是这台设备的服务器。");
+        m.put("The game plays on this device's own server again. Close and reopen the game.", "游戏已改回使用这台设备自己的服务器。请关闭并重新打开游戏。");
         m.put("The server has its data (%s).", "服务器已有数据（%s）。");
         m.put("The server needs its data: import starpoint-data.zip (Game data > Import pack...), or Download from PC.", "服务器需要数据：导入 starpoint-data.zip（游戏数据 > 导入资源包……），或从电脑下载。");
         m.put("The server still has no data: see the message above.", "服务器仍没有数据：请看上方的信息。");
+        m.put("There's a server.txt the game can't read: it plays on this device's server. Fix it with \"Play on another device's server...\".", "有一个游戏无法读取的 server.txt：游戏会使用这台设备的服务器。请用“使用另一台设备的服务器...”修正。");
         m.put("They're left from an earlier setup. The OBB has every game file, so they aren't needed. OBB files and server.txt stay.", "它们是之前设置留下的。OBB 包含全部游戏文件，因此不需要它们。OBB 文件和 server.txt 会保留。");
         m.put("They're unpacked, so the zip file(s) (%s) aren't needed any more.", "已经解压完毕，压缩包（%s）不再需要。");
         m.put("This app can use the phone's storage.", "本应用可以使用手机存储。");
+        m.put("This device's game will play on another device's save: a phone with \"Share this server on Wi-Fi\" on (its companion shows the address), or a PC's server. Type its address:", "这台设备的游戏将使用另一台设备的存档：一部开启了“在 Wi-Fi 上共享此服务器”的手机（它的伴侣应用会显示地址），或电脑上的服务器。请输入它的地址：");
         m.put("This is the old single OBB (game files 1.4.203). GlobalPoint 1.0 doesn't support it: the updates it needs aren't in starpoint-data.zip any more. Download the OBB in 3 parts (game files 1.4.800) instead.", "这是旧的单文件 OBB（游戏文件 1.4.203）。GlobalPoint 1.0 不再支持它：它所需的更新已不在 starpoint-data.zip 中。请改为下载 3 个分卷的 OBB（游戏文件 1.4.800）。");
         m.put("This replaces the save on this phone (account, units, progress) with the one in the zip you pick. The server restarts. Export your current save first if you may want it back.", "这会用你选择的压缩包中的存档替换这台手机上的存档（账号、角色、进度）。服务器会重启。如果以后可能还要用当前存档，请先导出。");
         m.put("This will:\n\n%s\nKeep this screen open until it's done.", "将会：\n\n%s\n完成之前请保持此页面打开。");
@@ -208,6 +221,8 @@ final class ZhStrings {
         m.put("Turn on \"All files access\" for World Flipper (and its storage permissions if listed), then come back here: setup carries on by itself.", "请为世界弹射物语开启「所有文件访问权限」（如有列出，也请开启其存储权限），然后回到这里：设置会自动继续。");
         m.put("Turn on \"All files access\" for World Flipper (press Set up everything again).", "请为世界弹射物语开启「所有文件访问权限」（再按一次「全部设置」）。");
         m.put("Turn on \"All files access\" for World Flipper, and allow its storage permissions (Photos and videos, Music and audio). Without them it can't see the OBB.", "请为世界弹射物语开启「所有文件访问权限」，并允许其存储权限（照片和视频、音乐和音频）。否则它看不到 OBB。");
+        m.put("Use it anyway", "仍然使用");
+        m.put("Use this server", "使用此服务器");
         m.put("Wait: the game update is being rebuilt. Open the game when this turns green.", "请稍候：游戏更新正在重建。变绿后再打开游戏。");
         m.put("Wait: the server is starting...", "请稍候：服务器正在启动……");
         m.put("Working...", "正在处理……");
@@ -217,6 +232,7 @@ final class ZhStrings {
         m.put("World Flipper is installed (%s).", "已安装世界弹射物语（%s）。");
         m.put("World Flipper isn't installed yet: install it first, then press this again.", "尚未安装世界弹射物语：请先安装，然后再按一次。");
         m.put("World Flipper isn't installed: install the game APK (build 25) from the downloads.", "未安装世界弹射物语：请安装下载的游戏 APK（build 25）。");
+        m.put("Written, but an older server.txt in Android/obb/com.leiting.wf/ comes first and this app can't change it. Delete it with a file manager (or adb).", "已写入，但 Android/obb/com.leiting.wf/ 中较旧的 server.txt 会优先生效，本应用无法修改它。请用文件管理器（或 adb）删除它。");
         m.put("an older starpoint-data.zip (before GlobalPoint 1.0; the 1.0 one is smaller and lists the tables for the game language switch)", "旧版 starpoint-data.zip（GlobalPoint 1.0 之前；1.0 版更小，并带有切换游戏语言所需的数据表列表）");
         m.put("can't move the old save aside", "无法移开旧存档");
         m.put("can't put the new save in place", "无法放入新存档");

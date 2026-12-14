@@ -55,6 +55,13 @@ how to build it.
   where the dashboard's **Play this save on another device** box gives its `server.txt`. A CN device the server has
   never seen plays the save played last instead of a new account, unless the Players tab (or `CN_ACCOUNT_ID`)
   decides (`src/nya/sharedServer.ts`). While it's on, anyone on the Wi-Fi can open the dashboard.
+- **Play on another device's server...** (`RemoteServer`), the other side of that: this device's game plays on
+  another device's server (a shared phone, or a PC's). The player types the address; the app asks it for
+  `/api/server/phone-connection` (it says whether it's a phone shared on Wi-Fi or another GlobalPoint server; with no
+  answer it asks before going on) and writes `/sdcard/StarPoint/server.txt`, which the game reads with its All files
+  access. The game reads `Android/obb/com.leiting.wf/server.txt` first, and Android 11+ doesn't let this app write
+  there, so a copy found there is updated or removed, or the app says to delete it. **Back to this device's server**
+  removes both. The main screen says when the game plays on another server.
 - **Save logs (for a bug report):** one text file with the game's crash reports in full (`cn_crash.log`),
   the end of the server log and of the game's requests, plus the app and Android versions. Send it with a
   bug report. The logs are kept in the app's data folder, so app updates don't clear them (from 0.7.14).
@@ -226,6 +233,7 @@ companion/
     ServerService     foreground service in process ":node"; notification Stop action; restart after a crash
     ServerFiles       files/server (code, unpacked when server.version changes) and files/data (kept)
     SharedWifi        "Share this server on Wi-Fi": the phone's Wi-Fi addresses, data/share_wifi.txt
+    RemoteServer      "Play on another device's server": checks the address, writes or removes server.txt
     DataTransfer, SaveBackup, ServerProbe, NodeBridge, Ui
   server/companion-main.js   Node entry point (see above)
   tools/stage-server.cjs     builds companion/build/server-stage (out, assets, web, scripts, prod node_modules)

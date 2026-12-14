@@ -31,7 +31,7 @@ import java.util.concurrent.Executors;
 public class MainActivity extends Activity {
     private final Handler ui = new Handler(Looper.getMainLooper());
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
-    private TextView status, data, log, shareInfo;
+    private TextView status, data, log, shareInfo, remoteInfo;
     private Button battery, usage;
     private ScrollView logScroll;
     private SharedPreferences prefs;
@@ -67,6 +67,9 @@ public class MainActivity extends Activity {
         CheckBox share = u.check(Tr.t("Share this server on Wi-Fi (play this save on another device, like an emulator on your PC)"), prefs.getBoolean(SharedWifi.SETTING, false));
         shareInfo = u.text("", 13);
         share.setOnCheckedChangeListener((b, on) -> setSharing(on));
+        // the other way round: this device's game plays on another device's server (RemoteServer writes server.txt)
+        u.button(Tr.t("Play on another device's server..."), this::chooseRemote);
+        remoteInfo = u.text("", 13);
 
         battery = u.button(Tr.t("Let the server run in the background"), this::askBattery);
         // some phones' battery savers stop the server unless the app has usage access (as with Termux)
@@ -216,6 +219,55 @@ public class MainActivity extends Activity {
         });
     }
 
+    /** "Play on another device's server...": the address, checked, then server.txt where the game reads it. */
+    private void chooseRemote() {
+        String now = RemoteServer.current();
+        android.widget.EditText field = new android.widget.EditText(this);
+        field.setSingleLine(true);
+        field.setHint("192.168.1.23:8000");
+        field.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_VARIATION_URI);
+        if (now != null && RemoteServer.parse(now) != null) field.setText(now);
+        int pad = (int) (20 * getResources().getDisplayMetrics().density);
+        LinearLayout box = new LinearLayout(this);
+        box.setPadding(pad, pad / 2, pad, 0);
+        box.addView(field, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        new android.app.AlertDialog.Builder(this)
+                .setTitle(Tr.t("Play on another device's server"))
+                .setMessage(Tr.t("This device's game will play on another device's save: a phone with \"Share this server on Wi-Fi\" on (its companion shows the address), or a PC's server. Type its address:"))
+                .setView(box)
+                .setPositiveButton(Tr.t("Use this server"), (d, w) -> useRemote(field.getText().toString(), false))
+                .setNeutralButton(Tr.t("Back to this device's server"), (d, w) -> worker.execute(() -> {
+                    String problem = RemoteServer.clear();
+                    toast(problem != null ? problem : Tr.t("The game plays on this device's own server again. Close and reopen the game."));
+                }))
+                .setNegativeButton(Tr.t("Cancel"), null)
+                .show();
+    }
+
+    private void useRemote(String typed, boolean anyway) {
+        String address = RemoteServer.normalize(typed);
+        if (address == null) { toast(Tr.t("That isn't an address: type it like 192.168.1.23:8000.")); return; }
+        worker.execute(() -> {
+            RemoteServer.Check check = anyway ? RemoteServer.Check.SERVER : RemoteServer.check(address);
+            if (check == RemoteServer.Check.UNREACHABLE || check == RemoteServer.Check.NOT_GLOBALPOINT) {
+                String why = check == RemoteServer.Check.UNREACHABLE
+                        ? Tr.t("Nothing answers at %s. Is the other device's server running and shared on Wi-Fi, and is this device on the same Wi-Fi?", address)
+                        : Tr.t("Something answers at %s, but it isn't a GlobalPoint server.", address);
+                ui.post(() -> new android.app.AlertDialog.Builder(this)
+                        .setTitle(Tr.t("Play on another device's server"))
+                        .setMessage(why)
+                        .setPositiveButton(Tr.t("Use it anyway"), (d, w) -> useRemote(address, true))
+                        .setNegativeButton(Tr.t("Cancel"), null)
+                        .show());
+                return;
+            }
+            String problem = RemoteServer.use(address);
+            if (problem != null) { toast(problem); return; }
+            ServerFiles.log(this, "[companion] the game now plays on " + address + " (server.txt)");
+            toast(Tr.t("Done: the game plays on %s. Close the game fully and reopen it; its title screen shows \"Server: %s\".", address, address));
+        });
+    }
+
     private void toast(String message) {
         ui.post(() -> android.widget.Toast.makeText(this, message, android.widget.Toast.LENGTH_LONG).show());
     }
@@ -319,6 +371,7 @@ public class MainActivity extends Activity {
             boolean sharing = prefs.getBoolean(SharedWifi.SETTING, false);
             java.util.List<String> addresses = sharing ? SharedWifi.addresses() : java.util.Collections.emptyList();
             boolean shared = sharing && SharedWifi.flagFile(this).exists();
+            String remote = RemoteServer.current();
             ui.post(() -> {
                 // the ready light: green = open the game; yellow = wait (starting, or the game update is being rebuilt); red = stopped
                 if (own && up && Boolean.TRUE.equals(rebuilding)) light(YELLOW, Tr.t("Wait: the game update is being rebuilt. Open the game when this turns green."));
@@ -327,6 +380,10 @@ public class MainActivity extends Activity {
                 else if (up) light(YELLOW, Tr.t("Stopped here (another server answers on port 8000, e.g. a PC through adb)"));
                 else light(RED, Tr.t("Stopped: press Start."));
                 showSharing(sharing, own && up && shared, addresses);
+                remoteInfo.setVisibility(remote == null ? View.GONE : View.VISIBLE);
+                if (remote != null) remoteInfo.setText(RemoteServer.parse(remote) != null
+                        ? Tr.t("The game plays on %s (server.txt), not on this device's server.", remote)
+                        : Tr.t("There's a server.txt the game can't read: it plays on this device's server. Fix it with \"Play on another device's server...\"."));
                 boolean atEnd = logScroll.getChildAt(0).getBottom() <= logScroll.getHeight() + logScroll.getScrollY() + 40;
                 log.setText(tail);
                 if (atEnd) logScroll.post(() -> logScroll.fullScroll(ScrollView.FOCUS_DOWN));
