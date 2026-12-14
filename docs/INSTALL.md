@@ -78,6 +78,10 @@ by translating them. Known so far: **LDPlayer 9** works (tested), and **MuMu** w
 **Android 12** instance (a player saw hiccups with its Android 15 instance; not yet clear why). If one
 emulator gives trouble, try its Android 12 instance or another emulator.
 
+Use the same **StarPoint Companion APK** on an emulator as on a phone. If its server keeps failing to start or
+stops by itself on an emulator, there's a backup build for emulators, `StarPoint-Companion-<version>-x86_64-emulator-backup.apk`,
+which runs without the emulator's translation. Install it over the main one: your save stays.
+
 The phone plays on its own: the game's files come from the **OBB** (every game file, ~10.3 GB), and
 **StarPoint Companion** runs the server on the phone. StarPoint Companion can do the setup for you
 with one button (**Set up everything**); the [steps by hand](#by-hand) still work the same way.

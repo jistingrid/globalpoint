@@ -41,7 +41,9 @@ android {
             ndkBuild { arguments "NODEJS_MOBILE_DIR=${nodeDir}" }
         }
     }
-    // one APK per ABI: arm64-v8a for phones, x86_64 for PC emulators (each ~75 MB instead of ~150 MB)
+    // one APK per ABI (each ~80 MB instead of ~150 MB for both): arm64-v8a is THE companion, for phones and for
+    // emulators (they run ARM apps by translating them, as they do the game); x86_64 is a backup for an emulator
+    // where the translated one gives trouble. See namedApks below for their names.
     splits {
         abi {
             enable true
@@ -122,4 +124,23 @@ androidComponents {
     onVariants(selector().all()) { variant ->
         variant.sources.assets?.addGeneratedSourceDirectory(bundleServer) { it.outputDir }
     }
+}
+
+// The APKs under names that say what they're for, in app/build/apk/ (Gradle's own names stay in build/outputs/apk/):
+//   StarPoint-Companion-<version>.apk                          arm64: phones and emulators, the one to hand out
+//   StarPoint-Companion-<version>-x86_64-emulator-backup.apk   for an emulator where the main one gives trouble
+// Same app and key, so either installs over the other and keeps the save. Debug builds get "-debug" at the end.
+["release", "debug"].each { type ->
+    def version = android.defaultConfig.versionName
+    def suffix = type == "release" ? "" : "-debug"
+    def named = tasks.register("namedApks${type.capitalize()}", Copy) {
+        from(layout.buildDirectory.dir("outputs/apk/${type}"))
+        include("*.apk")
+        into(layout.buildDirectory.dir("apk"))
+        rename { String name ->
+            name.contains("x86_64") ? "StarPoint-Companion-${version}-x86_64-emulator-backup${suffix}.apk"
+                : name.contains("arm64-v8a") ? "StarPoint-Companion-${version}${suffix}.apk" : name
+        }
+    }
+    tasks.matching { it.name == "assemble${type.capitalize()}" }.configureEach { finalizedBy(named) }
 }

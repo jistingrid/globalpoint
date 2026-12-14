@@ -318,8 +318,15 @@ cd companion && ./gradlew assembleRelease
 
 Re-run `stage-server.cjs` after any server change, or the APK keeps the old server code.
 
-The output is `companion/app/build/outputs/apk/release/app-arm64-v8a-release.apk` (phones) and
-`app-x86_64-release.apk` (PC emulators). `assembleDebug` gives the same, debug-signed.
+The output, in `companion/app/build/apk/`:
+- `StarPoint-Companion-<version>.apk` (arm64-v8a): **the** companion, for phones and emulators alike. Emulators run
+  it by translating it to their PC's processor, as they do the game. This is the one to hand out.
+- `StarPoint-Companion-<version>-x86_64-emulator-backup.apk`: the same app for x86_64, a backup for an emulator where
+  the main one gives trouble. It needs no translation there. Same app and key, so either installs over the other
+  and keeps the save.
+
+(Gradle's own names, `app-arm64-v8a-release.apk` and `app-x86_64-release.apk`, stay in `build/outputs/apk/release/`.)
+`assembleDebug` gives the same, debug-signed, with `-debug` at the end of the names.
 - The release build is R8-shrunk and **debuggable** on purpose (see [Saves](#saves)).
 - It's signed when `release.signing` points at a `keystore.properties` file (`storeFile`,
   `storePassword`, `keyAlias`, `keyPassword`); otherwise it's unsigned.
