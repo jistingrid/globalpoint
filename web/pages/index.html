@@ -171,14 +171,20 @@
             </section>
 
             <section id="phone" class="flex flex-col p-5 border border-outline-variant rounded-3xl w-full gap-4">
-                <h3 class="text-xl text-on-background font-semibold">Play on a phone over Wi-Fi</h3>
-                <p class="text-on-surface-variant">Download a connection file, then put it on the phone in <code>Android/obb/com.leiting.wf/</code> (the same folder as the OBB). The game (build 23 or newer) then connects to this PC over Wi-Fi, with no cable or adb. Close and reopen the game after adding or changing it; the title screen shows which server it's on. Delete the file to go back to normal.</p>
+                <h3 id="phone-title" class="text-xl text-on-background font-semibold">Play on a phone over Wi-Fi</h3>
+                <h3 id="phone-shared-title" class="hidden text-xl text-on-background font-semibold">Play this save on another device</h3>
+                <div id="phone-shared" class="hidden flex flex-col gap-2 text-on-surface-variant">
+                    <p>This phone's server is shared on your Wi-Fi. On the other device (another phone, or an emulator on your PC), open this dashboard at the address below, download the connection file there and put it in <code>Android/obb/com.leiting.wf/</code>. Its game then plays on this phone's save. Keep this phone on, on the same Wi-Fi, with the companion running while you play there, and play on one device at a time.</p>
+                    <p id="phone-shared-save"></p>
+                </div>
+                <p id="phone-pc-text" class="text-on-surface-variant">Download a connection file, then put it on the phone in <code>Android/obb/com.leiting.wf/</code> (the same folder as the OBB). The game (build 23 or newer) then connects to this PC over Wi-Fi, with no cable or adb. Close and reopen the game after adding or changing it; the title screen shows which server it's on. Delete the file to go back to normal.</p>
                 <div id="phone-off" class="hidden flex flex-col gap-2 text-on-surface-variant">
                     <p>This server only accepts connections from this PC right now. To let a phone in, set this in the <code>.env</code> file and restart the server (and allow it if Windows asks about the firewall):</p>
                     <pre class="bg-surface-container rounded-2xl border border-outline-variant p-3 text-on-surface overflow-x-auto">LISTEN_HOST="0.0.0.0"</pre>
                 </div>
                 <div id="phone-on" class="hidden flex flex-col gap-3">
-                    <label for="phone-address" class="font-semibold text-on-background">This PC's address on your Wi-Fi</label>
+                    <label for="phone-address" id="phone-address-label" class="font-semibold text-on-background">This PC's address on your Wi-Fi</label>
+                    <label for="phone-address" id="phone-address-label-shared" class="hidden font-semibold text-on-background">This phone's address on your Wi-Fi (open http://this address on the other device)</label>
                     <div class="flex gap-3 flex-wrap items-center">
                         <select id="phone-address" class="bg-surface-container rounded-2xl border border-outline-variant p-3"></select>
                         <a id="phone-download" href="#"
@@ -194,9 +200,18 @@
                             $("phone-download").href = "/api/server/phone-connection/server.txt?host=" + encodeURIComponent($("phone-address").value)
                         }
                         fetch("/api/server/phone-connection").then(r => r.json()).then(data => {
-                            if (data.onPhone) { $("phone").classList.add("hidden"); return }
+                            // on the phone companion: only while it's shared on Wi-Fi ("Share this server on Wi-Fi" in the app)
+                            if (data.onPhone && !data.shared) { $("phone").classList.add("hidden"); return }
+                            if (data.shared) {
+                                for (const id of ["phone-title", "phone-pc-text", "phone-address-label"]) $(id).classList.add("hidden")
+                                for (const id of ["phone-shared-title", "phone-shared", "phone-address-label-shared"]) $(id).classList.remove("hidden")
+                                const save = data.newDeviceSave
+                                $("phone-shared-save").replaceChildren(save
+                                    ? Object.assign(document.createElement("span"), { textContent: `A device that hasn't played here before opens ${save.name}'s save (player ${save.playerId}, the one played last). Change it on the Players tab.` })
+                                    : Object.assign(document.createElement("span"), { textContent: "Which save a new device opens is set on the Players tab." }))
+                            }
                             if (!data.onNetwork) { $("phone-off").classList.remove("hidden"); return }
-                            if (data.addresses.length === 0) { $("phone-message").textContent = "No Wi-Fi or network address found on this PC."; return }
+                            if (data.addresses.length === 0) { $("phone-message").textContent = data.shared ? "No Wi-Fi address found on this phone: is it on Wi-Fi?" : "No Wi-Fi or network address found on this PC."; return }
                             for (const address of data.addresses) {
                                 const option = document.createElement("option")
                                 option.value = address

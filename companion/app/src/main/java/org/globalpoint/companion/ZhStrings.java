@@ -7,7 +7,7 @@ import java.util.Map;
 final class ZhStrings {
     private ZhStrings() { }
 
-    private static final Map<String, String> MAP = new HashMap<>(456);
+    private static final Map<String, String> MAP = new HashMap<>(476);
 
     static {
         Map<String, String> m = MAP;
@@ -28,6 +28,7 @@ final class ZhStrings {
         m.put("%d loose game file(s) (%s) in the drop-off folders", "放置文件夹中有 %d 个零散的游戏文件（%s）");
         m.put("%d parts, %s", "%d 个分卷，%s");
         m.put("%s: got %d of %d bytes", "%s：只收到 %d / %d 字节");
+        m.put("(shared on Wi-Fi)", "（已在 Wi-Fi 上共享）");
         m.put(", %d already here", "，%d 个已存在");
         m.put(", %d old file(s) removed", "，移除了 %d 个旧文件");
         m.put(", comics", "，含漫画");
@@ -52,6 +53,7 @@ final class ZhStrings {
         m.put("Allow sleep", "允许休眠");
         m.put("Allow storage access, then press Download again.", "请允许存储权限，然后再按一次下载。");
         m.put("Allow usage access (if the server still stops in the background)", "允许使用情况访问权限（如果服务器在后台仍会停止）");
+        m.put("Anyone on this Wi-Fi can then open the dashboard and play on this phone's server. On the other device, open the address shown here in a browser and download the connection file from the dashboard. Keep this phone on and the companion running while you play there, and play on one device at a time.", "之后，同一个 Wi-Fi 上的任何人都可以打开控制台并使用这台手机的服务器。在另一台设备上，用浏览器打开这里显示的地址，并从控制台下载连接文件。在那边游玩时，请保持这台手机开机并运行伴侣应用，并且一次只在一台设备上游玩。");
         m.put("Asking %s for the file list...", "正在向 %s 获取文件列表……");
         m.put("Battery and auto-start settings", "电池与自启动设置");
         m.put("Can't make %s: allow this app \"All files access\" first.", "无法创建 %s：请先为本应用开启「所有文件访问权限」。");
@@ -129,7 +131,9 @@ final class ZhStrings {
         m.put("My save (account, units, progress)", "我的存档（账号、角色、进度）");
         m.put("No OBB found. If the game already has its files (it got past its title screen before), nothing to do. Otherwise download the OBB (the 3 parts) into Download and check again.", "未找到 OBB。如果游戏已经有其文件（之前进入过标题画面之后），则无需操作。否则请把 OBB（3 个分卷）下载到「下载」并重新检查。");
         m.put("No PC? Import a pack", "没有电脑？导入资源包");
+        m.put("No Wi-Fi address: connect this phone to Wi-Fi, then press Stop and Start.", "没有 Wi-Fi 地址：请将这台手机连接到 Wi-Fi，然后按“停止”再按“启动”。");
         m.put("No data pack found: download starpoint-data.zip into Download (or use Game data > Download from PC).", "未找到数据包：请把 starpoint-data.zip 下载到「下载」（或使用 游戏数据 > 从电脑下载）。");
+        m.put("No longer shared; server restarting", "已停止共享；服务器正在重启");
         m.put("Not enough free space for the game files: %.1f GB more needed, %.1f GB free.", "游戏文件空间不足：还需要 %.1f GB，剩余 %.1f GB。");
         m.put("Not enough free space: the art needs %.0f MB, %.0f MB free.", "空间不足：图片需要 %.0f MB，剩余 %.0f MB。");
         m.put("Not enough free space: the comics need %.1f GB, %.1f GB free.", "空间不足：漫画需要 %.1f GB，剩余 %.1f GB。");
@@ -145,7 +149,9 @@ final class ZhStrings {
         m.put("OBB part 3 of 3 (game files 1.4.800)", "OBB 第 3 / 3 部分（游戏文件 1.4.800）");
         m.put("OBB: ", "OBB：");
         m.put("OBB: not moved (%s).\n\n", "OBB：未移动（%s）。\n\n");
+        m.put("OK", "确定");
         m.put("OK: this is %s. It's complete and undamaged.", "正常：这是%s。文件完整、无损。");
+        m.put("On the other device, open http://%s:8000 in a browser and download the connection file there.", "在另一台设备上，用浏览器打开 http://%s:8000，并在那里下载连接文件。");
         m.put("Open World Flipper's settings", "打开世界弹射物语的设置");
         m.put("Open in browser", "在浏览器中打开");
         m.put("Or import a data zip", "或导入数据压缩包");
@@ -170,6 +176,10 @@ final class ZhStrings {
         m.put("Set up everything", "全部设置");
         m.put("Setup (set up everything, or check)", "设置（全部设置好，或检查）");
         m.put("Setup check", "设置检查");
+        m.put("Share this server on Wi-Fi", "在 Wi-Fi 上共享此服务器");
+        m.put("Share this server on Wi-Fi (play this save on another device, like an emulator on your PC)", "在 Wi-Fi 上共享此服务器（在另一台设备上玩这个存档，例如电脑上的模拟器）");
+        m.put("Shared on Wi-Fi; server restarting", "已在 Wi-Fi 上共享；服务器正在重启");
+        m.put("Shared once the server runs (press Start).", "服务器运行后即会共享（按“启动”）。");
         m.put("Skill preview art ready: %d file(s) unpacked", "技能预览图片已就绪：解压了 %d 个文件");
         m.put("Skill preview art: %d / %d files", "技能预览图片：%d / %d 个文件");
         m.put("StarPoint server is running", "StarPoint 服务器正在运行");

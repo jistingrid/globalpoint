@@ -126,16 +126,22 @@ export function coopHost(requestHost?: string): string {
     return lanAddresses()[0] ?? "127.0.0.1"
 }
 
-/** This PC's local network (LAN) IPv4 addresses, the usual home network ranges first. */
+/**
+ * This device's local network (LAN) IPv4 addresses, the usual home network ranges first. On the phone companion,
+ * STARPOINT_LAN_ADDRESSES (the phone's Wi-Fi addresses, from Android) come first: Node's own list can be empty there.
+ */
 export function lanAddresses(): string[] {
+    const given = (process.env.STARPOINT_LAN_ADDRESSES ?? "").split(",").map(a => a.trim()).filter(a => /^\d{1,3}(\.\d{1,3}){3}$/.test(a))
     const candidates: string[] = []
-    for (const list of Object.values(os.networkInterfaces())) {
-        for (const address of list ?? []) {
-            if (address.family === "IPv4" && !address.internal) candidates.push(address.address)
+    try {
+        for (const list of Object.values(os.networkInterfaces())) {
+            for (const address of list ?? []) {
+                if (address.family === "IPv4" && !address.internal) candidates.push(address.address)
+            }
         }
-    }
+    } catch { /* some Android versions refuse the list */ }
     const rank = (a: string) => a.startsWith("192.168.") ? 0 : a.startsWith("10.") ? 1 : 2
-    return candidates.sort((a, b) => rank(a) - rank(b))
+    return [...new Set([...given, ...candidates.sort((a, b) => rank(a) - rank(b))])]
 }
 
 export function coopPlayerInfo(playerId: number, viewerId: number): CoopPlayerInfo | null {

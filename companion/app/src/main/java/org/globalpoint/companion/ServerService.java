@@ -111,6 +111,8 @@ public class ServerService extends Service {
         int code = -1;
         try {
             ServerFiles.prepare(this);
+            // "Share this server on Wi-Fi": the server reads data/share_wifi.txt at start (SharedWifi)
+            SharedWifi.writeFlag(this, prefs().getBoolean(SharedWifi.SETTING, false));
             String main = ServerFiles.serverDir(this).getAbsolutePath() + "/companion-main.js";
             code = NodeBridge.startNode("node", main, ServerFiles.dataDir(this).getAbsolutePath());
             ServerFiles.log(this, "[companion] node exited with code " + code);
@@ -161,7 +163,8 @@ public class ServerService extends Service {
         PendingIntent toggle = PendingIntent.getService(this, 2, new Intent(this, ServerService.class).setAction(ACTION_WAKE_TOGGLE), PendingIntent.FLAG_IMMUTABLE);
         boolean awake = keepAwake();
         Notification n = b.setContentTitle(Tr.t("StarPoint server is running"))
-                .setContentText(Tr.t(awake ? "127.0.0.1:8000 - kept awake - tap to open the companion" : "127.0.0.1:8000 - tap to open the companion"))
+                .setContentText(Tr.t(awake ? "127.0.0.1:8000 - kept awake - tap to open the companion" : "127.0.0.1:8000 - tap to open the companion")
+                        + (prefs().getBoolean(SharedWifi.SETTING, false) ? " " + Tr.t("(shared on Wi-Fi)") : ""))
                 .setSmallIcon(R.drawable.ic_notification)
                 .setContentIntent(open)
                 .addAction(new Notification.Action.Builder(null, Tr.t("Stop"), stop).build())

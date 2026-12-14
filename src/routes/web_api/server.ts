@@ -24,6 +24,7 @@ import { GAME_LANGUAGES, getGameLanguage, setGameLanguage } from "../../nya/game
 import { ENEMY_MULTIPLIER_MAX, ENEMY_MULTIPLIER_MIN, getEnemyScaling, setEnemyScaling } from "../../nya/enemySettings";
 import { getLastPartnerDraw, lanAddresses } from "../../nya/coop";
 import { coopPartnerChoicesSync, setCoopPartnerPicksSync } from "../../nya/coopPartnerPicks";
+import { sharedAccountForNewDevice, sharedOnWifi } from "../../nya/sharedServer";
 import { checkImportedPoolSync, exportCoopPartnerPoolSync, getCoopPartnerPoolSync, setCoopPartnerPoolSync, starterPoolTeamsSync } from "../../nya/coopPartnerPool";
 import { getServerSettings, setServerSettings } from "../../nya/serverSettings";
 import { cnGiftStatus, DEFAULT_MESSAGE, deleteMailSchedule, exportMailSchedules, importMailSchedules, MAIL_DAYS, mailScheduleStatus, saveMailSchedule } from "../../nya/mailSchedule";
@@ -184,9 +185,14 @@ const routes = async (fastify: FastifyInstance) => {
         const asked = (request.headers.host ?? "").replace(/:\d+$/, "")
         const addresses = lanAddresses()
         if (/^\d{1,3}(\.\d{1,3}){3}$/.test(asked) && !asked.startsWith("127.") && !addresses.includes(asked)) addresses.unshift(asked)
-        // STARPOINT_COMPANION=1: the server runs inside the phone companion app, where this doesn't apply
+        // STARPOINT_COMPANION=1: the server runs inside the phone companion app. There this box shows only while the app
+        // shares it on Wi-Fi ("Share this server on Wi-Fi"), for another device to play on the phone's save.
         const onPhone = process.env.STARPOINT_COMPANION === "1"
-        return reply.send({ onPhone, onNetwork: onNetwork(), listenHost: process.env.LISTEN_HOST ?? "localhost", port: listenPort(), addresses })
+        // the save a device that hasn't played here yet gets (on a shared phone server: the one played last)
+        const joins = sharedAccountForNewDevice()
+        const joinsPlayer = joins === null ? null : getPlayerFromAccountIdSync(joins)
+        return reply.send({ onPhone, shared: onPhone && sharedOnWifi() && onNetwork(), onNetwork: onNetwork(), listenHost: process.env.LISTEN_HOST ?? "localhost", port: listenPort(), addresses,
+            newDeviceSave: joinsPlayer ? { accountId: joins, playerId: joinsPlayer.id, name: joinsPlayer.name } : null })
     })
     fastify.get("/phone-connection/server.txt", async (request: FastifyRequest, reply: FastifyReply) => {
         const host = String((request.query as { host?: string }).host ?? lanAddresses()[0] ?? "")

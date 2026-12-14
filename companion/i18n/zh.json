@@ -227,5 +227,15 @@
  "an older starpoint-data.zip (before GlobalPoint 1.0; the 1.0 one is smaller and lists the tables for the game language switch)": "旧版 starpoint-data.zip（GlobalPoint 1.0 之前；1.0 版更小，并带有切换游戏语言所需的数据表列表）",
  "This is the old single OBB (game files 1.4.203). GlobalPoint 1.0 doesn't support it: the updates it needs aren't in starpoint-data.zip any more. Download the OBB in 3 parts (game files 1.4.800) instead.": "这是旧的单文件 OBB（游戏文件 1.4.203）。GlobalPoint 1.0 不再支持它：它所需的更新已不在 starpoint-data.zip 中。请改为下载 3 个分卷的 OBB（游戏文件 1.4.800）。",
  "Chinese comics ready: %d file(s) unpacked": "中文漫画已就绪：解压了 %d 个文件",
- ". With Game language set to 简体中文 on the dashboard, they show in the game under Menu > Other > Comics (episodes they don't have stay English).": "。在控制台把「游戏语言」设为简体中文后，在游戏的 菜单 > 其他 > 漫画 中查看（中文版没有的话数仍为英文）。"
+ ". With Game language set to 简体中文 on the dashboard, they show in the game under Menu > Other > Comics (episodes they don't have stay English).": "。在控制台把「游戏语言」设为简体中文后，在游戏的 菜单 > 其他 > 漫画 中查看（中文版没有的话数仍为英文）。",
+ "Share this server on Wi-Fi (play this save on another device, like an emulator on your PC)": "在 Wi-Fi 上共享此服务器（在另一台设备上玩这个存档，例如电脑上的模拟器）",
+ "Share this server on Wi-Fi": "在 Wi-Fi 上共享此服务器",
+ "Anyone on this Wi-Fi can then open the dashboard and play on this phone's server. On the other device, open the address shown here in a browser and download the connection file from the dashboard. Keep this phone on and the companion running while you play there, and play on one device at a time.": "之后，同一个 Wi-Fi 上的任何人都可以打开控制台并使用这台手机的服务器。在另一台设备上，用浏览器打开这里显示的地址，并从控制台下载连接文件。在那边游玩时，请保持这台手机开机并运行伴侣应用，并且一次只在一台设备上游玩。",
+ "OK": "确定",
+ "Shared on Wi-Fi; server restarting": "已在 Wi-Fi 上共享；服务器正在重启",
+ "No longer shared; server restarting": "已停止共享；服务器正在重启",
+ "No Wi-Fi address: connect this phone to Wi-Fi, then press Stop and Start.": "没有 Wi-Fi 地址：请将这台手机连接到 Wi-Fi，然后按“停止”再按“启动”。",
+ "Shared once the server runs (press Start).": "服务器运行后即会共享（按“启动”）。",
+ "On the other device, open http://%s:8000 in a browser and download the connection file there.": "在另一台设备上，用浏览器打开 http://%s:8000，并在那里下载连接文件。",
+ "(shared on Wi-Fi)": "（已在 Wi-Fi 上共享）"
 }

@@ -1,0 +1,10 @@
+{
+ "_note": "Sharing the phone companion's server on Wi-Fi (web/pages/index.html Play this save on another device; src/nya/sharedServer.ts).",
+ "html:This phone's server is shared on your Wi-Fi. On the other device (another phone, or an emulator on your PC), open this dashboard at the address below, download the connection file there and put it in <code>Android/obb/com.leiting.wf/</code>. Its game then plays on this phone's save. Keep this phone on, on the same Wi-Fi, with the companion running while you play there, and play on one device at a time.": "这台手机的服务器已在 Wi-Fi 上共享。在另一台设备（另一部手机，或电脑上的模拟器）上，用下方的地址打开这个控制台，在那里下载连接文件，并放到 <code>Android/obb/com.leiting.wf/</code>。那台设备的游戏就会使用这台手机的存档。在那边游玩时，请保持这台手机开机、连接同一个 Wi-Fi 并运行伴侣应用，并且一次只在一台设备上游玩。",
+ "Play this save on another device": "在另一台设备上玩这个存档",
+ "This phone's address on your Wi-Fi (open http://this address on the other device)": "这台手机在 Wi-Fi 上的地址（在另一台设备上打开 http://此地址）",
+ "Share this server on Wi-Fi": "在 Wi-Fi 上共享此服务器",
+ "A device that hasn't played here before opens {}'s save (player {}, the one played last). Change it on the Players tab.": "之前没在这里玩过的设备会打开 {} 的存档（玩家 {}，最近玩过的那个）。可在玩家页面更改。",
+ "Which save a new device opens is set on the Players tab.": "新设备打开哪个存档，在玩家页面设置。",
+ "No Wi-Fi address found on this phone: is it on Wi-Fi?": "在这台手机上找不到 Wi-Fi 地址：它连上 Wi-Fi 了吗？"
+}

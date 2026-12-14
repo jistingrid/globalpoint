@@ -216,6 +216,25 @@ If your phone stops the companion's server in the background, tick **Keep the se
 screen, and try **Battery and auto-start settings** and **Allow usage access** there too. Your save lives
 on the device: **Export save** / **Import save** in the companion move it.
 
+### Playing one save on two devices
+
+Want to play the same save on your phone and on another device, such as an emulator on your PC? Share the phone's
+server instead of copying the save back and forth: there's one save, so the two can't drift apart.
+
+1. On the phone, tick **Share this server on Wi-Fi** in the companion. The screen shows an address such as
+   `http://192.168.1.23:8000`.
+2. Set up the other device's game as usual (setup 1 there too, for the game files), then open that address in a
+   browser **on the other device**. In the dashboard's **Play this save on another device** box, tap **Download
+   phone connection file** and put the `server.txt` in `Android/obb/com.leiting.wf/` on that device. On LDPlayer, its
+   shared folder and a file manager get it there.
+3. Open the game on the other device. The title screen shows "Server: 192.168.x.y:8000", and it opens the phone's
+   save: a device that hasn't played there before gets the save played last (the box says which). The Players tab
+   can pick another.
+
+While you play on the other device, keep the phone on, on the same Wi-Fi, with the companion running, and play on
+one device at a time. Delete `server.txt` on the other device to go back to its own server. Untick the switch
+when you're done: while it's on, anyone on your Wi-Fi can open the dashboard.
+
 ### Copying the data from a PC instead
 
 With [the server installed on a PC](#installing-the-server-on-a-pc) on the same Wi-Fi, the companion can

@@ -11,6 +11,7 @@ import { getAccountPlayers, getSession } from "../../data/wdfpData";
 import { trackActiveMissionProgress } from "../../nya/activeMissionProgress";
 import { PATTERN } from "../../lib/activeMissionProgress";
 import { cnLinkedAccountId, cnVersionInfo } from "../../lib/cnClient";
+import { sharedAccountForNewDevice } from "../../nya/sharedServer";
 
 function sendMsgpack(reply: FastifyReply, data: unknown, headers: Record<string, any> = {}) {
     reply.header("content-type", "application/x-msgpack")
@@ -43,8 +44,13 @@ export async function cnSignup(request: FastifyRequest, reply: FastifyReply) {
         if (linked !== null) console.log(`[cn] CN_ACCOUNT_ID ${linked} has no account; using the device's own account.`)
         const idpId = `cn:${deviceId}`
         const existing = getAccountFromIdpIdSync(idpId)
+        // a new device on a phone server shared on Wi-Fi plays the save played last (src/nya/sharedServer.ts)
+        const shared = existing ? null : sharedAccountForNewDevice()
         if (existing) {
             accountId = existing.id
+        } else if (shared !== null && await getAccount(shared) !== null) {
+            accountId = shared
+            console.log(`[cn] shared on Wi-Fi: device ${deviceId} has no account here, so it plays account ${shared}, the save played last (the Players tab can change it).`)
         } else {
             const account = await insertAccount({ appId: "wf_cn", idpAlias: idpId, idpCode: "cn", idpId, status: "normal" })
             accountId = account.id

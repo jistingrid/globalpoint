@@ -67,6 +67,20 @@ process.chdir(dataDir)
 // settings: <data>/.env if the player made one, else phone defaults (same names as the PC .env)
 const envFile = path.join(dataDir, ".env")
 if (fs.existsSync(envFile)) process.loadEnvFile(envFile)
+
+// "Share this server on Wi-Fi" (main screen): the app writes <data>/share_wifi.txt, one Wi-Fi address of the phone per
+// line, when the switch is on. Another device (a second phone, an emulator on a PC) then plays on this save with a
+// server.txt naming the phone (src/nya/sharedServer.ts). The server listens on every address; co-op tells each game to
+// connect back on the address it used (COOP_HOST left empty: src/nya/coop.ts coopHost). A .env setting still wins.
+const shareFile = path.join(dataDir, "share_wifi.txt")
+if (fs.existsSync(shareFile)) {
+    const addresses = fs.readFileSync(shareFile, "utf8").split(/\r?\n/).map(line => line.trim()).filter(line => /^\d{1,3}(\.\d{1,3}){3}$/.test(line))
+    process.env.STARPOINT_SHARED_WIFI = "1"
+    if (process.env.LISTEN_HOST === undefined) process.env.LISTEN_HOST = "0.0.0.0"
+    if (process.env.COOP_HOST === undefined) process.env.COOP_HOST = ""
+    if (process.env.STARPOINT_LAN_ADDRESSES === undefined) process.env.STARPOINT_LAN_ADDRESSES = addresses.join(",")
+    console.log(`[companion] shared on Wi-Fi: ${addresses.length ? addresses.map(a => a + ":" + (process.env.LISTEN_PORT || "8000")).join(", ") : "no Wi-Fi address found"}`)
+}
 const defaults = {
     CDN_DIR: path.join(dataDir, ".cdn"),
     CN_CDN_DIR: path.join(dataDir, ".cdn", "cn"),

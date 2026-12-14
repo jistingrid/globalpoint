@@ -31,7 +31,7 @@ import java.util.concurrent.Executors;
 public class MainActivity extends Activity {
     private final Handler ui = new Handler(Looper.getMainLooper());
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
-    private TextView status, data, log;
+    private TextView status, data, log, shareInfo;
     private Button battery, usage;
     private ScrollView logScroll;
     private SharedPreferences prefs;
@@ -62,6 +62,11 @@ public class MainActivity extends Activity {
         row3.addView(button(Tr.t("Import save"), this::importSave));
         // for bug reports: one text file with the game's crash reports and the server's logs, to send
         u.button(Tr.t("Save logs (for a bug report)"), this::saveLogs);
+
+        // another device (a second phone, an emulator on a PC) plays on this phone's save over Wi-Fi (SharedWifi)
+        CheckBox share = u.check(Tr.t("Share this server on Wi-Fi (play this save on another device, like an emulator on your PC)"), prefs.getBoolean(SharedWifi.SETTING, false));
+        shareInfo = u.text("", 13);
+        share.setOnCheckedChangeListener((b, on) -> setSharing(on));
 
         battery = u.button(Tr.t("Let the server run in the background"), this::askBattery);
         // some phones' battery savers stop the server unless the app has usage access (as with Termux)
@@ -191,6 +196,26 @@ public class MainActivity extends Activity {
         }
     }
 
+    /** The Wi-Fi sharing switch: saved, then a running server restarts so it listens (or stops listening) on Wi-Fi. */
+    private void setSharing(boolean on) {
+        prefs.edit().putBoolean(SharedWifi.SETTING, on).commit();
+        if (on) {
+            new android.app.AlertDialog.Builder(this)
+                    .setTitle(Tr.t("Share this server on Wi-Fi"))
+                    .setMessage(Tr.t("Anyone on this Wi-Fi can then open the dashboard and play on this phone's server. On the other device, open the address shown here in a browser and download the connection file from the dashboard. Keep this phone on and the companion running while you play there, and play on one device at a time."))
+                    .setPositiveButton(Tr.t("OK"), null)
+                    .show();
+        }
+        worker.execute(() -> {
+            if (!ServerProbe.ownProcess(this)) return; // not running: the next start reads the setting
+            try {
+                ServerProbe.stopAndWait(this);
+                ServerService.start(this);
+                toast(Tr.t(on ? "Shared on Wi-Fi; server restarting" : "No longer shared; server restarting"));
+            } catch (InterruptedException ignored) { }
+        });
+    }
+
     private void toast(String message) {
         ui.post(() -> android.widget.Toast.makeText(this, message, android.widget.Toast.LENGTH_LONG).show());
     }
@@ -290,6 +315,10 @@ public class MainActivity extends Activity {
             boolean up = ServerProbe.running(), own = ServerProbe.ownProcess(this);
             Boolean rebuilding = up ? ServerProbe.updateRebuilding() : null;
             String tail = tail(ServerFiles.logFile(this), 6000);
+            // the Wi-Fi sharing line's facts, looked up here rather than on the UI thread
+            boolean sharing = prefs.getBoolean(SharedWifi.SETTING, false);
+            java.util.List<String> addresses = sharing ? SharedWifi.addresses() : java.util.Collections.emptyList();
+            boolean shared = sharing && SharedWifi.flagFile(this).exists();
             ui.post(() -> {
                 // the ready light: green = open the game; yellow = wait (starting, or the game update is being rebuilt); red = stopped
                 if (own && up && Boolean.TRUE.equals(rebuilding)) light(YELLOW, Tr.t("Wait: the game update is being rebuilt. Open the game when this turns green."));
@@ -297,12 +326,22 @@ public class MainActivity extends Activity {
                 else if (own) light(YELLOW, Tr.t("Wait: the server is starting..."));
                 else if (up) light(YELLOW, Tr.t("Stopped here (another server answers on port 8000, e.g. a PC through adb)"));
                 else light(RED, Tr.t("Stopped: press Start."));
+                showSharing(sharing, own && up && shared, addresses);
                 boolean atEnd = logScroll.getChildAt(0).getBottom() <= logScroll.getHeight() + logScroll.getScrollY() + 40;
                 log.setText(tail);
                 if (atEnd) logScroll.post(() -> logScroll.fullScroll(ScrollView.FOCUS_DOWN));
                 ui.postDelayed(this::refresh, 1000);
             });
         });
+    }
+
+    /** Under the switch: the address the other device opens, while the server is shared. */
+    private void showSharing(boolean on, boolean servingShared, java.util.List<String> addresses) {
+        if (!on) { shareInfo.setVisibility(View.GONE); return; }
+        shareInfo.setVisibility(View.VISIBLE);
+        if (addresses.isEmpty()) shareInfo.setText(Tr.t("No Wi-Fi address: connect this phone to Wi-Fi, then press Stop and Start."));
+        else if (!servingShared) shareInfo.setText(Tr.t("Shared once the server runs (press Start)."));
+        else shareInfo.setText(Tr.t("On the other device, open http://%s:8000 in a browser and download the connection file there.", addresses.get(0)));
     }
 
     private static final int GREEN = 0xFF2E9E44, YELLOW = 0xFFE0A000, RED = 0xFFD32F2F;
